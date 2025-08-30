@@ -1,0 +1,51 @@
+import java.util.Scanner;
+
+
+public class Numbergame {
+
+	public static void main(String[] args) {
+		Scanner input=new Scanner(System.in);
+		System.out.println("Enter the number between 1-100:");
+		int number=Integer.parseInt(input.nextLine());
+		int attempts=0;
+		boolean guess=false;
+		while(attempts<6)
+		{
+			System.out.println("Guess the number:");
+			try
+			{
+				int guessing=Integer.parseInt(input.nextLine());
+				attempts++;
+				if(guessing==number) 
+				{
+					System.out.println("the number you guessed is correct");
+					guess=true;
+					break;
+					
+				}
+				else if(guessing<number)
+				{
+					System.out.println("the number you guessed is too low");
+				}
+				else
+				{
+					System.out.println("the number you guessed is too high");
+				}
+			}
+			catch(Exception e)
+			{
+				System.out.println(e);
+			}
+			
+		}
+		if(guess=false)
+		{
+			System.out.println("you did not guess the number,the number was"+number);
+		}
+		System.out.println("your score:");
+		System.out.println(attempts);
+		input.close();
+		
+	}
+
+}
